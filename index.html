@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Slimora / سليمورا</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- LANGUAGE SELECTOR -->
+<div class="lang-page" id="langPage">
+  <h2>🌍 Choose Your Language<br>اختر لغتك</h2>
+  <p>Select your preferred language to get started</p>
+  <div class="lang-cards">
+    <div class="lang-card" onclick="setLang('en')"><img src="logo_en.png" alt="English"><h3>English</h3><p>Continue in English</p></div>
+    <div class="lang-card" onclick="setLang('ar')"><img src="logo_ar.png" alt="العربية"><h3>العربية</h3><p>المتابعة بالعربية</p></div>
+  </div>
+</div>
+
+<!-- SPLASH -->
+<div class="splash" id="splash" style="display:none"><img id="splashLogo" src="logo_en.png"><div class="spinner"></div></div>
+
+<!-- ONBOARDING -->
+<div class="overlay onb-page" id="onb">
+  <img id="onbImg" src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png">
+  <h2 id="onbT"></h2><p id="onbD"></p>
+  <div class="dots"><div class="dot on" id="d0"></div><div class="dot" id="d1"></div><div class="dot" id="d2"></div></div>
+  <button class="btn btn-p btn-full" onclick="nxtOnb()" id="onbBtn"></button>
+  <div style="margin-top:10px;font-size:12px;color:var(--hint);cursor:pointer" onclick="goAuth()" id="skipBtn"></div>
+</div>
+
+<!-- LOGIN -->
+<div class="overlay auth" id="loginP">
+  <img class="logo-sm" id="loginLogo" src="logo_en.png">
+  <h2 id="loginTitle"></h2><p class="sub" id="loginSub"></p>
+  <div class="fg"><label id="lEmail"></label><input type="email" placeholder="example@email.com"></div>
+  <div class="fg"><label id="lPass"></label><input type="password" placeholder="••••••••"></div>
+  <button class="btn btn-p btn-full" onclick="goOtp()" style="margin-top:8px" id="loginBtn"></button>
+  <div class="af" id="loginFooter"></div>
+</div>
+
+<!-- SIGNUP -->
+<div class="overlay auth" id="signupP">
+  <img class="logo-sm" id="signupLogo" src="logo_en.png">
+  <h2 id="signupTitle"></h2><p class="sub" id="signupSub"></p>
+  <div class="fg"><label id="sName"></label><input id="sNameIn" placeholder=""></div>
+  <div class="fg"><label id="sEmail"></label><input type="email" placeholder="example@email.com"></div>
+  <div class="fg"><label id="sPass"></label><input type="password" placeholder="••••••••"></div>
+  <div class="fg"><label id="sConf"></label><input type="password" placeholder="••••••••"></div>
+  <button class="btn btn-p btn-full" onclick="goOtp()" style="margin-top:8px" id="signupBtn"></button>
+  <div class="af" id="signupFooter"></div>
+</div>
+
+<!-- OTP -->
+<div class="overlay auth" id="otpP" style="text-align:center">
+  <img class="logo-sm" id="otpLogo" src="logo_en.png">
+  <h2 id="otpTitle"></h2><p class="sub" id="otpSub"></p>
+  <div class="otp-row"><input maxlength="1" value="5"><input maxlength="1" value="3"><input maxlength="1" value="7"><input maxlength="1" value="1"></div>
+  <button class="btn btn-p btn-full" onclick="goDone()" id="otpBtn"></button>
+</div>
+
+<!-- DONE -->
+<div class="overlay auth" id="doneP" style="text-align:center;justify-content:center;align-items:center">
+  <div class="done-ic">✅</div>
+  <h2 id="doneTitle"></h2><p class="sub" id="doneSub"></p>
+  <button class="btn btn-p btn-full" onclick="goBody()" style="margin-top:16px" id="doneBtn"></button>
+</div>
+
+<!-- BODY PROFILE -->
+<div class="overlay bp" id="bodyP">
+  <h2 id="bpTitle"></h2><p class="sub" id="bpSub"></p>
+  <div class="bmi-ring"><svg viewBox="0 0 120 120"><circle class="tk" cx="60" cy="60" r="50"/><circle class="br" cx="60" cy="60" r="50" stroke-dasharray="314" id="bmiBar"/></svg><div class="bmi-c"><div class="n" id="bmiN">450</div><div class="l">KCAL</div></div></div>
+  <div class="macros"><div class="macro"><div class="v">32g</div><div class="l" id="mProt"></div></div><div class="macro"><div class="v">54g</div><div class="l" id="mCarb"></div></div><div class="macro"><div class="v">12g</div><div class="l" id="mFat"></div></div></div>
+  <p style="font-size:12px;font-weight:600;margin-bottom:6px" id="genderLabel"></p>
+  <div class="gender-sel"><div class="gbtn" onclick="pG(this)"><span>🧑</span><p id="gMale"></p></div><div class="gbtn on" onclick="pG(this)"><span>👩</span><p id="gFemale"></p></div></div>
+  <div class="slider-g"><div class="top"><span class="lbl" id="lW"></span><span class="val" id="wV">68 kg</span></div><input type="range" min="40" max="180" value="68" oninput="uBody()"></div>
+  <div class="slider-g"><div class="top"><span class="lbl" id="lH"></span><span class="val" id="hV">172 cm</span></div><input type="range" min="120" max="220" value="172" oninput="uBody()"></div>
+  <div class="slider-g"><div class="top"><span class="lbl" id="lA"></span><span class="val" id="aV">28</span></div><input type="range" min="10" max="80" value="28" oninput="uBody()"></div>
+  <div class="feat-wk"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=280&fit=crop"><div class="feat-ov"><h4>Full Body Sculpt</h4><p>45 min · Intermediate</p></div></div>
+  <div class="meal-plan"><h3 id="mealTitle"></h3><div class="meal-row">
+    <div class="meal-card"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&h=180&fit=crop"><div class="info"><h4>Mediterranean Bowl</h4><p>320 cal</p></div></div>
+    <div class="meal-card"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=300&h=180&fit=crop"><div class="info"><h4>Grilled Salmon</h4><p>280 cal</p></div></div>
+    <div class="meal-card"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&h=180&fit=crop"><div class="info"><h4>Green Salad</h4><p>150 cal</p></div></div>
+  </div></div>
+  <button class="btn btn-p btn-full" onclick="enterApp()" style="margin-top:14px" id="saveBtn"></button>
+  <div style="text-align:center;font-size:10px;color:var(--hint);margin-top:6px;cursor:pointer" onclick="enterApp()" id="skipBody"></div>
+</div>
+
+<!-- MAIN APP -->
+<div class="phone" id="app" style="display:none">
+  <div class="hdr" id="hdr"><img id="appLogo" src="logo_en.png"><div><div class="t" id="appTitle">Slimora</div></div><div class="hdr-r"><div class="coin-b">🪙 <span id="cc">120</span></div><div class="notif">🔔</div></div></div>
+  <div class="cnt" id="cnt">
+    <!-- HOME -->
+    <div class="screen active" id="s-home">
+      <div class="live-bar fu"><div class="live-item" style="border:1px solid rgba(60,181,74,.15)"><div class="l" id="hDur"></div><div class="v" style="color:var(--p)">24:18</div></div><div class="live-item" style="border:1px solid rgba(255,179,71,.15)"><div class="l" id="hCal"></div><div class="v" style="color:var(--warn)">342</div></div></div>
+      <div class="cd fu"><div class="cal-card">
+        <div class="side-stats">
+          <div class="side-stat"><div class="ic" style="background:rgba(60,181,74,.1)">💧</div><div><div class="l" id="hHyd"></div><div class="v" style="color:var(--info)">1.8 / 3 L</div></div></div>
+          <div class="side-stat"><div class="ic" style="background:rgba(255,179,71,.1)">⚡</div><div><div class="l" id="hAct"></div><div class="v">5,432</div></div></div>
+          <div class="side-stat"><div class="ic" style="background:rgba(60,181,74,.1)">🏋️</div><div><div class="l" id="hReady"></div><div class="v" style="color:var(--p)">74% <span style="font-size:9px;background:var(--p);color:#fff;padding:1px 6px;border-radius:6px;margin-left:4px" id="startTag">START</span></div></div></div>
+        </div>
+        <div class="cal-ring"><svg viewBox="0 0 120 120"><circle class="tk" cx="60" cy="60" r="50"/><circle class="br" cx="60" cy="60" r="50" stroke-dasharray="314" id="cBar"/></svg><div class="cal-c"><div class="n" id="cN">450</div><div class="l">KCAL</div></div></div>
+      </div></div>
+      <button class="continue-btn" onclick="sw(1)" id="contBtn"></button>
+      <div class="daily-tasks fu"><h3 id="dtTitle"></h3><p style="font-size:10px;color:var(--hint);margin:-4px 0 8px" id="dtSub"></p><div id="taskList"></div></div>
+      <div class="cat-pills" style="margin-top:12px" id="homeCats"></div>
+      <div class="feat-sec"><h3 id="featTitle"></h3></div>
+      <div class="feat-wk" style="margin:0 0 12px"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=280&fit=crop"><div class="feat-ov"><h4 id="featName">Full Body Sculpt</h4><p>45 min · Intermediate</p></div></div>
+      <div style="height:80px"></div>
+    </div>
+    <!-- EXERCISES -->
+    <div class="screen" id="s-ex">
+      <div style="font-size:18px;font-weight:700;margin-bottom:10px" id="exTitle"></div>
+      <div class="cd" style="background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <div style="position:relative;width:60px;height:60px;flex-shrink:0"><svg viewBox="0 0 60 60" style="width:100%;height:100%;transform:rotate(-90deg)"><circle style="fill:none;stroke:rgba(255,255,255,.24);stroke-width:6" cx="30" cy="30" r="24"/><circle style="fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round" cx="30" cy="30" r="24" stroke-dasharray="150.8" id="eRB"/></svg><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700" id="eP">0%</div></div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:700" id="progLabel"></div><div style="font-size:10px;opacity:.7" id="ePr"></div><div style="display:inline-block;background:rgba(255,255,255,.2);border-radius:8px;padding:2px 8px;font-size:9px;font-weight:600;margin-top:3px" id="eCo"></div></div>
+      </div>
+      <div class="cat-pills" id="cR"></div>
+      <div id="exL"></div>
+      <div style="height:80px"></div>
+    </div>
+    <!-- COINS -->
+    <div class="screen" id="s-coins">
+      <div class="coins-hero fu"><div class="total" id="coinsTotalLabel"></div><div class="amount"><span>🪙</span><span id="coinsTotal">5,000</span></div><div class="coins-tags"><div class="coins-tag">+1,240 ↑</div><div class="coins-tag">Top 5%</div></div></div>
+      <div class="cd" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">🔥</span><div><h4 id="streakT"></h4><p style="font-size:10px;color:var(--text2)" id="streakD"></p></div></div>
+      <div class="sec-title" id="coinTasksTitle"></div>
+      <div id="coinTasks"></div>
+      <div style="height:80px"></div>
+    </div>
+    <!-- PROGRESS -->
+    <div class="screen" id="s-prog">
+      <div class="prog-hero fu"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:10px;opacity:.7">Slimora</div><h3 id="progTitle"></h3><div style="font-size:11px;opacity:.7" id="progSub"></div></div><span style="font-size:30px">📊</span></div><div class="lost" id="progLost"></div></div>
+      <div class="week-tabs" id="weekTabs"></div>
+      <div class="chart-placeholder"><div class="bar" style="height:40%"></div><div class="bar" style="height:60%"></div><div class="bar" style="height:45%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:90%"></div><div class="bar" style="height:55%"></div></div>
+      <div class="sec-title" id="coachTitle"></div>
+      <div class="coach-card fu"><h4 id="coachH"></h4><p id="coachP"></p></div>
+      <button class="log-btn" onclick="alert('✅')" id="logBtn"></button>
+      <div style="height:80px"></div>
+    </div>
+    <!-- NUTRITION -->
+    <div class="screen" id="s-nutr">
+      <div style="font-size:18px;font-weight:700;margin-bottom:4px" id="nutrTitle"></div>
+      <p style="font-size:11px;color:var(--text2);margin-bottom:12px" id="nutrSub"></p>
+      <div class="vitality fu"><h3 id="vitTitle"></h3><div class="score">1,420 <span>/ 2,000 kcal</span></div></div>
+      <div class="food-grid fu">
+        <div class="food-card"><img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=300&h=200&fit=crop"><div class="fi"><h4>Poached Eggs & Avocado</h4><p>340 kcal</p></div></div>
+        <div class="food-card"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=300&h=200&fit=crop"><div class="fi"><h4>Miso-Glazed Salmon</h4><p>520 kcal</p></div></div>
+        <div class="food-card"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=300&h=200&fit=crop"><div class="fi"><h4>Quinoa Harvest Bowl</h4><p>410 kcal</p></div></div>
+        <div class="food-card"><img src="https://images.unsplash.com/photo-1432139509613-5c4255a78e0f?w=300&h=200&fit=crop"><div class="fi"><h4>Herb-Crusted Tenderloin</h4><p>380 kcal</p></div></div>
+      </div>
+      <div class="sec-title" id="mythTitle"></div>
+      <div id="mythList"></div>
+      <div style="height:80px"></div>
+    </div>
+    <!-- SETTINGS -->
+    <div class="screen" id="s-set">
+      <div style="font-size:18px;font-weight:700;margin-bottom:10px" id="setTitle"></div>
+      <div class="sec-title" id="setNotif"></div>
+      <div class="settings-list">
+        <div class="s-item"><div class="s-ic" style="background:rgba(33,150,243,.1)">💧</div><div class="s-txt"><h4 id="setWater"></h4><p>Every 2h · 08:00-22:00</p></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="s-item"><div class="s-ic" style="background:rgba(60,181,74,.1)">🥗</div><div class="s-txt"><h4 id="setMeal"></h4><p>Breakfast, Lunch, Dinner</p></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+      </div>
+      <div class="sec-title" id="setLangTitle"></div>
+      <div class="settings-list">
+        <div class="s-item" onclick="location.reload()"><div class="s-ic" style="background:rgba(60,181,74,.1)">🌐</div><div class="s-txt"><h4 id="setChangeLang"></h4><p id="setCurLang"></p></div><span style="color:var(--hint)">›</span></div>
+      </div>
+      <div class="sec-title" id="setGeneral"></div>
+      <div class="settings-list">
+        <div class="s-item" onclick="tDk()"><div class="s-ic" style="background:rgba(255,179,71,.1)">🌙</div><div class="s-txt"><h4 id="setAppear"></h4><p id="tL"></p></div><div class="tgl" id="tT2"></div></div>
+        <div class="s-item" style="color:var(--err)"><div class="s-ic" style="background:rgba(231,76,60,.1)">🚪</div><div class="s-txt"><h4 style="color:var(--err)" id="setLogout"></h4></div></div>
+      </div>
+      <div style="height:80px"></div>
+    </div>
+  </div>
+  <div class="fab" onclick="alert(lang==='ar'?'🤖 مرحباً! أنا مساعدك الصحي.':'🤖 Hi! I am your health assistant.')">🤖</div>
+</div>
+<div class="bnav" id="bn" style="display:none"></div>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
